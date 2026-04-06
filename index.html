@@ -3,61 +3,112 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agency Onboarding</title>
+<title>KASHI'S Agency Intake</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100vh}
-.container{max-width:680px;margin:0 auto;padding:40px 20px 80px}
-.logo{text-align:center;margin-bottom:40px}
-.logo h1{font-size:28px;font-weight:800;color:#e87a2e;margin-bottom:4px}
-.logo p{color:#888;font-size:14px}
-.progress-wrap{background:#1a1a1a;border-radius:20px;height:6px;margin-bottom:40px;overflow:hidden}
-.progress-bar{height:100%;background:#e87a2e;border-radius:20px;transition:width 0.4s;width:0%}
+.container{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+
+/* Header */
+.logo{text-align:center;margin-bottom:48px}
+.logo h1{font-size:32px;font-weight:800;color:#D3AA64;margin-bottom:8px;letter-spacing:0.02em}
+.logo p{color:#888;font-size:14px;max-width:580px;margin:12px auto 0;line-height:1.8}
+
+/* Progress */
+.progress-wrap{background:#1a1a1a;border-radius:20px;height:6px;margin-bottom:44px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,#D3AA64,#e6c47a);border-radius:20px;transition:width 0.5s ease;width:0%}
+
+/* Steps */
 .step{display:none}
-.step.active{display:block}
-.step-label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#e87a2e;margin-bottom:6px}
-.step-title{font-size:24px;font-weight:800;margin-bottom:6px}
+.step.active{display:block;animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Card wrapper for step content */
+.step-card{background:#141414;border:1px solid #2a2a2a;border-radius:12px;padding:32px 28px}
+
+.step-label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#D3AA64;margin-bottom:8px}
+.step-title{font-size:26px;font-weight:800;margin-bottom:6px;color:#fff}
 .step-sub{font-size:14px;color:#888;margin-bottom:28px;line-height:1.6}
+
+/* Fields */
 .field{margin-bottom:20px}
 .field label{display:block;font-size:13px;font-weight:600;color:#aaa;margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;background:#141414;border:1px solid #2a2a2a;border-radius:10px;padding:14px 16px;color:#fff;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border 0.2s}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:#e87a2e}
+.field input,.field textarea,.field select{width:100%;background:#141414;border:1px solid #2a2a2a;border-radius:10px;padding:14px 16px;color:#fff;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border 0.3s ease,box-shadow 0.3s ease}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#D3AA64;box-shadow:0 0 0 3px rgba(211,170,100,0.12)}
 .field textarea{min-height:100px;resize:vertical}
-.field select{appearance:none;cursor:pointer}
+.field select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%23888'%3E%3Cpath d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.field input[type="file"]{padding:12px 16px;cursor:pointer}
+.field input[type="file"]::file-selector-button{background:#D3AA64;color:#0d0d0d;border:none;padding:6px 16px;border-radius:6px;font-weight:600;font-size:12px;cursor:pointer;margin-right:12px;transition:background 0.2s}
+.field input[type="file"]::file-selector-button:hover{background:#e6c47a}
 .field .hint{font-size:11px;color:#555;margin-top:4px}
+
+/* Checkboxes */
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.check{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;cursor:pointer;padding:8px 12px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;transition:all 0.2s}
-.check:hover{border-color:#e87a2e}
-.check input{accent-color:#e87a2e;width:16px;height:16px}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:#aaa;cursor:pointer;padding:10px 14px;background:#141414;border:1px solid #2a2a2a;border-radius:8px;transition:all 0.25s ease}
+.check:hover{border-color:#D3AA64;color:#ccc}
+.check input{accent-color:#D3AA64;width:16px;height:16px;cursor:pointer}
+
+/* Radio buttons */
 .radio-group{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-.radio{display:flex;align-items:center;gap:10px;font-size:14px;color:#aaa;cursor:pointer;padding:12px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:10px;transition:all 0.2s}
-.radio:hover{border-color:#e87a2e}
-.radio input{accent-color:#e87a2e;width:16px;height:16px}
-.callout{background:#1a1510;border:1px solid #3a2a1a;border-radius:10px;padding:16px 20px;margin:16px 0;font-size:13px;color:#c9a060;line-height:1.6}
-.callout strong{color:#e87a2e}
+.radio{display:flex;align-items:center;gap:10px;font-size:14px;color:#aaa;cursor:pointer;padding:12px 16px;background:#141414;border:1px solid #2a2a2a;border-radius:10px;transition:all 0.25s ease}
+.radio:hover{border-color:#D3AA64;color:#ccc}
+.radio input{accent-color:#D3AA64;width:16px;height:16px;cursor:pointer}
+
+/* Webinar callout - amber accent */
+.callout{background:linear-gradient(135deg,#1a1510,#1c1611);border:1px solid #e87a2e;border-radius:12px;padding:20px 24px;margin:16px 0 24px;font-size:14px;color:#d4a06a;line-height:1.7}
+.callout strong{color:#e87a2e;font-weight:700}
+
+/* Navigation buttons */
 .nav-btns{display:flex;gap:12px;margin-top:32px}
-.btn{flex:1;padding:14px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;text-align:center;letter-spacing:0.05em}
-.btn-next{background:#e87a2e;color:#0d0d0d;border:none}
-.btn-next:hover{background:#f08a3e;transform:scale(1.02)}
+.btn{flex:1;padding:14px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.3s ease;text-align:center;letter-spacing:0.05em}
+.btn-next{background:linear-gradient(135deg,#D3AA64,#c49a54);color:#0d0d0d;border:none}
+.btn-next:hover{background:linear-gradient(135deg,#e6c47a,#D3AA64);transform:scale(1.03);box-shadow:0 4px 20px rgba(211,170,100,0.25)}
 .btn-back{background:none;border:1px solid #2a2a2a;color:#888}
-.btn-back:hover{border-color:#e87a2e;color:#e87a2e}
-.btn-submit{background:#e87a2e;color:#0d0d0d;border:none;width:100%;padding:16px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;letter-spacing:0.05em;margin-top:16px}
-.btn-submit:hover{background:#f08a3e}
+.btn-back:hover{border-color:#D3AA64;color:#D3AA64}
+.btn-submit{background:linear-gradient(135deg,#D3AA64,#c49a54);color:#0d0d0d;border:none;width:100%;padding:16px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;letter-spacing:0.05em;margin-top:16px;transition:all 0.3s ease}
+.btn-submit:hover{background:linear-gradient(135deg,#e6c47a,#D3AA64);transform:scale(1.02);box-shadow:0 4px 24px rgba(211,170,100,0.3)}
+
+/* Thank you page */
 .thankyou{display:none;text-align:center;padding:60px 20px}
-.thankyou h2{font-size:32px;font-weight:800;color:#e87a2e;margin-bottom:12px}
-.thankyou p{color:#888;font-size:16px;line-height:1.6;margin-bottom:30px}
-.cal-btn{display:inline-block;background:#e87a2e;color:#0d0d0d;padding:14px 40px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none}
-@media(max-width:600px){.checks{grid-template-columns:1fr}}
+.thankyou h2{font-size:34px;font-weight:800;color:#D3AA64;margin-bottom:14px}
+.thankyou p{color:#888;font-size:16px;line-height:1.7;margin-bottom:30px}
+.thankyou-card{background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:28px;margin-top:24px}
+.thankyou-card h3{font-size:17px;color:#D3AA64;margin-bottom:12px;font-weight:700}
+.thankyou-card p{font-size:14px;margin-bottom:16px;color:#888}
+.cal-btn{display:inline-block;background:linear-gradient(135deg,#D3AA64,#c49a54);color:#0d0d0d;padding:14px 44px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:all 0.3s ease}
+.cal-btn:hover{background:linear-gradient(135deg,#e6c47a,#D3AA64);transform:scale(1.03);box-shadow:0 4px 20px rgba(211,170,100,0.25)}
+
+/* Mobile responsive */
+@media(max-width:600px){
+  .container{padding:28px 16px 60px}
+  .logo h1{font-size:24px}
+  .logo p{font-size:13px}
+  .step-card{padding:24px 20px}
+  .step-title{font-size:22px}
+  .checks{grid-template-columns:1fr}
+  .nav-btns{flex-direction:column-reverse}
+  .btn{padding:14px;width:100%}
+  .thankyou h2{font-size:28px}
+  .cal-btn{padding:14px 32px;font-size:15px}
+}
 </style>
 </head>
 <body>
 <div class="container">
-<div class="logo"><h1>KASHI'S Agency Intake</h1><p style="max-width:520px;margin:12px auto 0;line-height:1.7">We are a dedicated team of developers and AI agents specializing in CRM management, funnel building, AI video production, social media automation, newsletter creation, community platforms, app development, and full-scale digital marketing. This questionnaire helps us understand exactly where you are, where you want to go, and how deep you want us to go so we can build a custom plan that fits your business perfectly.</p></div>
+<div class="logo">
+<h1>KASHI'S Agency Intake</h1>
+<p>We are a dedicated team of developers and AI agents specializing in CRM management, funnel building, AI video production, social media automation, newsletter creation, community platforms, app development, and full-scale digital marketing. This questionnaire helps us understand exactly where you are, where you want to go, and how deep you want us to go so we can build a custom plan that fits your business perfectly.</p>
+</div>
 <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 <form name="agency-onboarding" id="onboardForm" netlify>
+
+<!-- Step 1 -->
 <div class="step active" data-step="1">
-<div class="step-label">Step 1 of 8</div><div class="step-title">About Your Business</div><div class="step-sub">Let's start with the basics.</div>
+<div class="step-card">
+<div class="step-label">Step 1 of 8</div>
+<div class="step-title">About Your Business</div>
+<div class="step-sub">Let's start with the basics.</div>
 <div class="field"><label>Company Name *</label><input type="text" name="company_name" required></div>
 <div class="field"><label>Your Name *</label><input type="text" name="contact_name" required></div>
 <div class="field"><label>Email *</label><input type="email" name="contact_email" required></div>
@@ -66,16 +117,28 @@ body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100
 <div class="field"><label>Website</label><input type="text" name="website" placeholder="https://"></div>
 <div class="nav-btns"><button type="button" class="btn btn-next" onclick="nextStep()">Continue</button></div>
 </div>
+</div>
+
+<!-- Step 2 -->
 <div class="step" data-step="2">
-<div class="step-label">Step 2 of 8</div><div class="step-title">Revenue & Goals</div><div class="step-sub">Where are you now and where do you want to be?</div>
+<div class="step-card">
+<div class="step-label">Step 2 of 8</div>
+<div class="step-title">Revenue & Goals</div>
+<div class="step-sub">Where are you now and where do you want to be?</div>
 <div class="field"><label>Current Monthly Revenue *</label><select name="current_revenue" required><option value="">Select range...</option><option>Pre-revenue / Just starting</option><option>Under $5K/mo</option><option>$5K - $10K/mo</option><option>$10K - $25K/mo</option><option>$25K - $50K/mo</option><option>$50K - $100K/mo</option><option>$100K - $250K/mo</option><option>$250K - $500K/mo</option><option>$500K+/mo</option></select></div>
 <div class="field"><label>Revenue Goal (12 months) *</label><input type="text" name="revenue_goal" required placeholder="e.g. $50K/month by December"></div>
 <div class="field"><label>What is the #1 thing holding you back?</label><textarea name="biggest_challenge"></textarea></div>
 <div class="field"><label>Future Vision (2-3 years)</label><textarea name="vision" placeholder="Where do you see your business? What does success look like?"></textarea></div>
 <div class="nav-btns"><button type="button" class="btn btn-back" onclick="prevStep()">Back</button><button type="button" class="btn btn-next" onclick="nextStep()">Continue</button></div>
 </div>
+</div>
+
+<!-- Step 3 -->
 <div class="step" data-step="3">
-<div class="step-label">Step 3 of 8</div><div class="step-title">Digital Presence</div><div class="step-sub">What do you currently have set up online?</div>
+<div class="step-card">
+<div class="step-label">Step 3 of 8</div>
+<div class="step-title">Digital Presence</div>
+<div class="step-sub">What do you currently have set up online?</div>
 <div class="field"><label>Social Media Accounts (list all with links)</label><textarea name="social_accounts" placeholder="Instagram: @handle&#10;Facebook: /page&#10;TikTok: @handle&#10;LinkedIn: /in/name&#10;YouTube: @channel"></textarea></div>
 <div class="field"><label>Social Media Status</label><div class="radio-group"><label class="radio"><input type="radio" name="social_status" value="active"> I post regularly</label><label class="radio"><input type="radio" name="social_status" value="inactive"> I have accounts but rarely post</label><label class="radio"><input type="radio" name="social_status" value="none"> I don't have accounts yet</label></div></div>
 <div class="field"><label>Website Status</label><div class="radio-group"><label class="radio"><input type="radio" name="website_status" value="live"> I have a live website</label><label class="radio"><input type="radio" name="website_status" value="outdated"> I have one but it needs work</label><label class="radio"><input type="radio" name="website_status" value="none"> No website</label></div></div>
@@ -83,8 +146,14 @@ body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100
 <div class="field"><label>Sending a newsletter?</label><div class="radio-group"><label class="radio"><input type="radio" name="newsletter" value="yes"> Yes</label><label class="radio"><input type="radio" name="newsletter" value="no"> No</label></div></div>
 <div class="nav-btns"><button type="button" class="btn btn-back" onclick="prevStep()">Back</button><button type="button" class="btn btn-next" onclick="nextStep()">Continue</button></div>
 </div>
+</div>
+
+<!-- Step 4 -->
 <div class="step" data-step="4">
-<div class="step-label">Step 4 of 8</div><div class="step-title">CRM & Lead Generation</div><div class="step-sub">How do you manage clients and find new ones?</div>
+<div class="step-card">
+<div class="step-label">Step 4 of 8</div>
+<div class="step-title">CRM & Lead Generation</div>
+<div class="step-sub">How do you manage clients and find new ones?</div>
 <div class="field"><label>Current CRM</label><select name="crm_current"><option value="">Select...</option><option>HubSpot</option><option>Go High Level</option><option>Salesforce</option><option>Pipedrive</option><option>Spreadsheets / Manual</option><option>None</option><option>Other</option></select></div>
 <div class="field"><label>CRM Needs</label><div class="radio-group"><label class="radio"><input type="radio" name="crm_needs" value="working"> Set up and working</label><label class="radio"><input type="radio" name="crm_needs" value="optimize"> Need it optimized</label><label class="radio"><input type="radio" name="crm_needs" value="build"> Need one built for me</label></div></div>
 <div class="field"><label>Lead Generation</label><div class="radio-group"><label class="radio"><input type="radio" name="lead_source" value="have"> I have leads already</label><label class="radio"><input type="radio" name="lead_source" value="scrape"> Need leads scraped for me</label><label class="radio"><input type="radio" name="lead_source" value="strategy"> Need a full lead gen strategy</label></div></div>
@@ -92,8 +161,14 @@ body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100
 <div class="field"><label>Competitor URLs</label><textarea name="competitors" placeholder="https://competitor1.com&#10;https://competitor2.com"></textarea></div>
 <div class="nav-btns"><button type="button" class="btn btn-back" onclick="prevStep()">Back</button><button type="button" class="btn btn-next" onclick="nextStep()">Continue</button></div>
 </div>
+</div>
+
+<!-- Step 5 -->
 <div class="step" data-step="5">
-<div class="step-label">Step 5 of 8</div><div class="step-title">What Do You Need?</div><div class="step-sub">Select everything that applies.</div>
+<div class="step-card">
+<div class="step-label">Step 5 of 8</div>
+<div class="step-title">What Do You Need?</div>
+<div class="step-sub">Select everything that applies.</div>
 <div class="field"><label>Services</label><div class="checks">
 <label class="check"><input type="checkbox" name="services" value="Social media management"> Social Media Management</label>
 <label class="check"><input type="checkbox" name="services" value="Create social pages"> Create Social Pages</label>
@@ -114,21 +189,39 @@ body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100
 </div></div>
 <div class="nav-btns"><button type="button" class="btn btn-back" onclick="prevStep()">Back</button><button type="button" class="btn btn-next" onclick="nextStep()">Continue</button></div>
 </div>
+</div>
+
+<!-- Step 6 -->
 <div class="step" data-step="6">
-<div class="step-label">Step 6 of 8</div><div class="step-title">Content & Creative</div><div class="step-sub">What kind of content do you need?</div>
+<div class="step-card">
+<div class="step-label">Step 6 of 8</div>
+<div class="step-title">Content & Creative</div>
+<div class="step-sub">What kind of content do you need?</div>
 <div class="field"><label>Content Type</label><div class="radio-group"><label class="radio"><input type="radio" name="content_type" value="image_text"> Image + text posts only</label><label class="radio"><input type="radio" name="content_type" value="ai_video"> AI videos using my avatar</label><label class="radio"><input type="radio" name="content_type" value="scripts"> Just scripts - I film myself</label><label class="radio"><input type="radio" name="content_type" value="full"> Full package - everything</label></div></div>
 <div class="field"><label>Free Value / Lead Magnet</label><div class="radio-group"><label class="radio"><input type="radio" name="free_value" value="have"> I have one ready</label><label class="radio"><input type="radio" name="free_value" value="need"> Need help creating one</label><label class="radio"><input type="radio" name="free_value" value="unsure"> Not sure what this is</label></div></div>
 <div class="field"><label>Course or Community?</label><div class="radio-group"><label class="radio"><input type="radio" name="course" value="want"> Want to build one</label><label class="radio"><input type="radio" name="course" value="have"> Already have one</label><label class="radio"><input type="radio" name="course" value="no"> Not right now</label></div></div>
 <div class="nav-btns"><button type="button" class="btn btn-back" onclick="prevStep()">Back</button><button type="button" class="btn btn-next" onclick="nextStep()">Continue</button></div>
 </div>
+</div>
+
+<!-- Step 7 -->
 <div class="step" data-step="7">
-<div class="step-label">Step 7 of 8</div><div class="step-title">Webinar Opportunity</div><div class="step-sub">Optional but highly recommended.</div>
-<div class="callout"><strong>We have helped our clients close over $300,000 in the last 12 months through webinars.</strong> Our webinar creation script, content package, and pre-launch sequence is battle-tested. If you sell anything over $500, this will change your business.</div>
+<div class="step-card">
+<div class="step-label">Step 7 of 8</div>
+<div class="step-title">Webinar Opportunity</div>
+<div class="step-sub">Optional but highly recommended.</div>
+<div class="callout"><strong>In the last 12 months, we have helped our clients close over $300,000 through webinars.</strong> Our webinar creation script, content package, and pre-launch sequence is battle-tested. If you sell anything over $500, this will change your business.</div>
 <div class="field"><label>Interested in a webinar package?</label><div class="radio-group"><label class="radio"><input type="radio" name="webinar" value="yes"> Yes, full webinar package</label><label class="radio"><input type="radio" name="webinar" value="more"> Tell me more on the call</label><label class="radio"><input type="radio" name="webinar" value="already"> I already run webinars</label><label class="radio"><input type="radio" name="webinar" value="no"> Not right now</label></div></div>
 <div class="nav-btns"><button type="button" class="btn btn-back" onclick="prevStep()">Back</button><button type="button" class="btn btn-next" onclick="nextStep()">Continue</button></div>
 </div>
+</div>
+
+<!-- Step 8 -->
 <div class="step" data-step="8">
-<div class="step-label">Step 8 of 8</div><div class="step-title">Final Details</div><div class="step-sub">Almost done.</div>
+<div class="step-card">
+<div class="step-label">Step 8 of 8</div>
+<div class="step-title">Final Details</div>
+<div class="step-sub">Almost done.</div>
 <div class="field"><label>Monthly Budget Range *</label><select name="budget" required><option value="">Select...</option><option>Under $1K/mo</option><option>$1K - $2.5K/mo</option><option>$2.5K - $5K/mo</option><option>$5K - $10K/mo</option><option>$10K - $25K/mo</option><option>$25K+/mo</option><option>One-time project</option></select></div>
 <div class="field"><label>When do you want to start?</label><select name="urgency"><option value="">Select...</option><option>Immediately / ASAP</option><option>This week</option><option>This month</option><option>Next month</option><option>Just exploring</option></select></div>
 <div class="field"><label>How did you find us?</label><input type="text" name="referral" placeholder="e.g. Instagram, referral, Google"></div>
@@ -137,34 +230,44 @@ body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100
 <div class="nav-btns"><button type="button" class="btn btn-back" onclick="prevStep()">Back</button></div>
 <button type="submit" class="btn-submit">Submit & Book Your Call</button>
 </div>
+</div>
+
 </form>
+
+<!-- Thank You -->
 <div class="thankyou" id="thankyou">
-<h2>You're In &#10003;</h2>
+<h2>You're In</h2>
 <p>Your onboarding form has been submitted. We are reviewing everything before your call.</p>
-<div style="background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:24px;margin-top:20px">
-<h3 style="font-size:16px;color:#e87a2e;margin-bottom:12px">Book Your Strategy Call</h3>
-<p style="font-size:14px;margin-bottom:16px">This is where we walk through your custom plan together.</p>
+<div class="thankyou-card">
+<h3>Book Your Strategy Call</h3>
+<p>This is where we walk through your custom plan together.</p>
 <a href="https://calendly.com/kashikeefe/talk-to-kashi" target="_blank" class="cal-btn">Schedule Your Call</a>
 </div>
 </div>
 </div>
 <script>
 let current=1,total=8;
-function showStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));let s=document.querySelector('[data-step="'+n+'"]');if(s)s.classList.add('active');document.getElementById('progressBar').style.width=((n-1)/(total-1)*100)+'%';window.scrollTo(0,0)}
+function showStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  let s=document.querySelector('[data-step="'+n+'"]');
+  if(s)s.classList.add('active');
+  document.getElementById('progressBar').style.width=((n-1)/(total-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 function nextStep(){if(current<total){current++;showStep(current)}}
 function prevStep(){if(current>1){current--;showStep(current)}}
 document.getElementById('onboardForm').addEventListener('submit',function(e){
-e.preventDefault();
-let fd=new FormData(this);
-fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).then(()=>{
-document.getElementById('onboardForm').style.display='none';
-document.getElementById('thankyou').style.display='block';
-window.scrollTo(0,0);
-}).catch(()=>{
-document.getElementById('onboardForm').style.display='none';
-document.getElementById('thankyou').style.display='block';
-window.scrollTo(0,0);
-});
+  e.preventDefault();
+  let fd=new FormData(this);
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}).then(()=>{
+    document.getElementById('onboardForm').style.display='none';
+    document.getElementById('thankyou').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }).catch(()=>{
+    document.getElementById('onboardForm').style.display='none';
+    document.getElementById('thankyou').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
 });
 </script>
 </body>
