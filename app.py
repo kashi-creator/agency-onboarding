@@ -2,7 +2,7 @@
 import ssl
 ssl._create_default_https_context = ssl._create_unverified_context
 
-import os, json, time
+import os, json, time, threading, requests
 from pathlib import Path
 from flask import Flask, render_template, request, jsonify, redirect, send_from_directory
 from werkzeug.utils import secure_filename
@@ -16,6 +16,8 @@ DATA_DIR.mkdir(exist_ok=True)
 SUBMISSIONS_FILE = DATA_DIR / "submissions.json"
 
 CALENDLY_LINK = os.getenv("CALENDLY_LINK", "https://calendly.com/kashikeefe/talk-to-kashi")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 
 def load_submissions():
     if SUBMISSIONS_FILE.exists():
@@ -135,6 +137,124 @@ Generated: {time.strftime('%Y-%m-%d %H:%M')}
 """
     return md
 
+def build_precall_prep(data):
+    """Build a pre-call prep summary from form data."""
+    services = data.get("services", [])
+    if isinstance(services, str):
+        services = [services]
+
+    score = data.get("lead_score", "UNSCORED")
+    name = data.get("contact_name", "Unknown")
+    company = data.get("company_name", "Unknown")
+    industry = data.get("industry", "Unknown")
+    revenue = data.get("current_revenue", "Not specified")
+    goal = data.get("revenue_goal", "Not specified")
+    budget = data.get("budget", "Not specified")
+    urgency = data.get("urgency", "Not specified")
+    challenge = data.get("biggest_challenge", "Not specified")
+    vision = data.get("vision", "Not specified")
+    website = data.get("website", "None")
+    social = data.get("social_accounts", "None")
+    social_status = data.get("social_status", "Unknown")
+    website_status = data.get("website_status", "Unknown")
+    email_list = data.get("email_list", "Unknown")
+    crm = data.get("crm_current", "None")
+    crm_needs = data.get("crm_needs", "Unknown")
+    lead_source = data.get("lead_source", "Unknown")
+    leads_needed = data.get("leads_needed", "Not specified")
+    content_type = data.get("content_type", "Not specified")
+    free_value = data.get("free_value", "Unknown")
+    course = data.get("course_community", "Unknown")
+    webinar = data.get("webinar_interest", "Unknown")
+    referral = data.get("referral", "Not specified")
+    notes = data.get("notes", "None")
+    competitors = data.get("competitors", "None")
+
+    # Build service recommendations and pricing
+    service_lines = "\n".join(f"  - {s}" for s in services) if services else "  - None selected"
+
+    # Suggested talking points based on their answers
+    talking_points = []
+    if challenge and challenge != "Not specified":
+        talking_points.append(f"Their #1 challenge: {challenge}")
+    if "need_built" in str(crm_needs):
+        talking_points.append("They need a CRM built from scratch - pitch GHL setup")
+    if "need_strategy" in str(lead_source):
+        talking_points.append("They need a full lead gen strategy - pitch scraping + cold email + nurture")
+    if "need_help" in str(free_value):
+        talking_points.append("They need a lead magnet created - easy upsell")
+    if "yes_definitely" in str(webinar) or "tell_me_more" in str(webinar):
+        talking_points.append("INTERESTED IN WEBINAR - pitch the $300K webinar package")
+    if "none" in str(social_status):
+        talking_points.append("No social media at all - pitch full social media buildout")
+    if "none" in str(website_status):
+        talking_points.append("No website - pitch web app/site build")
+    if "no" in str(email_list):
+        talking_points.append("No email list - pitch newsletter + list building")
+    if "full_package" in str(content_type):
+        talking_points.append("Wants FULL content package - images, videos, scripts, everything")
+    if "ai_video_avatar" in str(content_type):
+        talking_points.append("Interested in AI avatar videos - pitch Higgsfield package")
+
+    talking_str = "\n".join(f"  - {t}" for t in talking_points) if talking_points else "  - Review their services list and ask about priorities"
+
+    msg = f"""NEW LEAD SUBMISSION
+
+LEAD SCORE: {score}
+
+CLIENT SUMMARY:
+  Name: {name}
+  Company: {company}
+  Industry: {industry}
+  Website: {website}
+  Revenue: {revenue}
+  Goal: {goal}
+  Budget: {budget}
+  Urgency: {urgency}
+  Found us via: {referral}
+
+SERVICES REQUESTED:
+{service_lines}
+
+DIGITAL PRESENCE:
+  Social: {social_status}
+  Website: {website_status}
+  Email list: {email_list}
+  CRM: {crm} ({crm_needs})
+
+PRE-CALL PREP:
+{talking_str}
+
+THEIR VISION:
+  {vision}
+
+COMPETITORS TO RESEARCH:
+  {competitors}
+
+ADDITIONAL NOTES:
+  {notes}"""
+
+    return msg
+
+
+def send_telegram_notification(data):
+    """Send pre-call prep to Kashi via Telegram."""
+    try:
+        msg = build_precall_prep(data)
+
+        # Telegram max message length is 4096
+        if len(msg) > 4000:
+            msg = msg[:4000] + "\n\n(truncated - see dashboard for full details)"
+
+        url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+        requests.post(url, json={
+            "chat_id": TELEGRAM_CHAT_ID,
+            "text": msg,
+        }, timeout=10)
+    except Exception as e:
+        print(f"Telegram notification error: {e}")
+
+
 @app.route("/")
 def intake():
     return render_template("intake.html", calendly=CALENDLY_LINK)
@@ -171,6 +291,11 @@ def submit():
     data["brain_file"] = str(brain_path)
 
     save_submission(data)
+
+    # Send Telegram notification with pre-call prep in background
+    if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
+        threading.Thread(target=send_telegram_notification, args=(data,), daemon=True).start()
+
     return redirect(f"/thank-you?name={data.get('contact_name','')}")
 
 @app.route("/thank-you")
