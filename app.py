@@ -15,7 +15,7 @@ DATA_DIR = Path("data")
 DATA_DIR.mkdir(exist_ok=True)
 SUBMISSIONS_FILE = DATA_DIR / "submissions.json"
 
-CALENDLY_LINK = os.getenv("CALENDLY_LINK", "https://calendly.com/kashikeefe/30min")
+CALENDLY_LINK = os.getenv("CALENDLY_LINK", "https://calendly.com/kashikeefe/talk-to-kashi")
 
 def load_submissions():
     if SUBMISSIONS_FILE.exists():
