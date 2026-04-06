@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{max-width:600px;text-align:center;padding:60px 40px}
+.icon{font-size:60px;margin-bottom:20px}
+h1{font-size:32px;font-weight:800;color:#e87a2e;margin-bottom:12px}
+p{color:#888;font-size:16px;line-height:1.6;margin-bottom:30px}
+.cal-wrap{background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:20px;margin-top:20px}
+.cal-wrap h3{font-size:16px;margin-bottom:12px;color:#e87a2e}
+.cal-btn{display:inline-block;background:#e87a2e;color:#0d0d0d;padding:14px 40px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;margin-top:10px}
+.cal-btn:hover{background:#f08a3e}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="icon">&#10003;</div>
+<h1>You're In, {{name}}</h1>
+<p>Your onboarding form has been submitted. We are reviewing everything you sent — including your documents, goals, and current setup — before your call.</p>
+<div class="cal-wrap">
+<h3>Book Your Strategy Call</h3>
+<p style="font-size:14px;margin-bottom:16px">This is where we walk through your custom plan together.</p>
+<a href="{{calendly}}" target="_blank" class="cal-btn">Schedule Your Call</a>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agency Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0d0d0d;color:#fff;min-height:100vh}
+.nav{padding:16px 32px;border-bottom:1px solid #2a2a2a;display:flex;align-items:center;justify-content:space-between}
+.nav h1{font-size:16px;font-weight:700;color:#e87a2e}
+.nav span{font-family:'JetBrains Mono',monospace;font-size:12px;color:#888}
+.container{max-width:1100px;margin:0 auto;padding:32px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.stat{background:#141414;border:1px solid #2a2a2a;border-radius:10px;padding:18px 20px}
+.stat .label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#888;margin-bottom:6px}
+.stat .val{font-size:28px;font-weight:800;color:#e87a2e}
+table{width:100%;border-collapse:collapse;background:#141414;border-radius:10px;overflow:hidden;border:1px solid #2a2a2a}
+th{text-align:left;padding:14px 20px;font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#888;border-bottom:1px solid #2a2a2a;background:#111}
+td{padding:14px 20px;font-size:14px;border-bottom:1px solid #1a1a1a}
+tr:hover td{background:#1a1a1a}
+.pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.hot{background:rgba(232,122,46,0.2);color:#e87a2e}
+.warm{background:rgba(232,200,46,0.15);color:#d4c030}
+.cold{background:rgba(100,100,200,0.15);color:#8888cc}
+a{color:#e87a2e;text-decoration:none}
+a:hover{text-decoration:underline}
+@media(max-width:768px){.stats{grid-template-columns:1fr 1fr}.container{padding:16px}}
+</style>
+</head>
+<body>
+<div class="nav"><h1>Agency Dashboard</h1><span>{{submissions|length}} SUBMISSIONS</span></div>
+<div class="container">
+<div class="stats">
+<div class="stat"><div class="label">Total Leads</div><div class="val">{{submissions|length}}</div></div>
+<div class="stat"><div class="label">Hot Leads</div><div class="val">{{submissions|selectattr('lead_score','equalto','HOT')|list|length}}</div></div>
+<div class="stat"><div class="label">Warm Leads</div><div class="val">{{submissions|selectattr('lead_score','equalto','WARM')|list|length}}</div></div>
+<div class="stat"><div class="label">Cold Leads</div><div class="val">{{submissions|selectattr('lead_score','equalto','COLD')|list|length}}</div></div>
+</div>
+
+{% if submissions %}
+<table>
+<tr><th>Date</th><th>Company</th><th>Contact</th><th>Industry</th><th>Revenue</th><th>Budget</th><th>Score</th><th>Brain</th></tr>
+{% for s in submissions|reverse %}
+<tr>
+<td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#888">{{s.submitted_at or ''}}</td>
+<td style="font-weight:600">{{s.company_name or ''}}</td>
+<td>{{s.contact_name or ''}}<br><span style="font-size:12px;color:#888">{{s.contact_email or ''}}</span></td>
+<td>{{s.industry or ''}}</td>
+<td>{{s.current_revenue or ''}}</td>
+<td>{{s.budget or ''}}</td>
+<td><span class="pill {% if s.lead_score == 'HOT' %}hot{% elif s.lead_score == 'WARM' %}warm{% else %}cold{% endif %}">{{s.lead_score or 'N/A'}}</span></td>
+<td><a href="/dashboard/brain/{{s.id}}">View Brain</a></td>
+</tr>
+{% endfor %}
+</table>
+{% else %}
+<div style="text-align:center;padding:60px;color:#888">
+<p style="font-size:18px;margin-bottom:8px">No submissions yet</p>
+<p style="font-size:14px">Share your onboarding link to start receiving leads.</p>
+</div>
+{% endif %}
+</div>
+</body>
+</html>
